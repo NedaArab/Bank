@@ -101,14 +101,24 @@ def update_balance_account(account_id,balance):
         connection.commit()
 
 
-def delete_account(account_id):
-    with sqlite3.connect("Bank_G.db") as connection:
-        cursor=connection.cursor()
-        cursor.execute(f"""
-        DELETE FROM accounts
-        WHERE account_number = {account_id}  ;
-""")
-        connection.commit()
+def delete_account(account_id_list):
+    if len(account_id_list)==1:
+        account_id_list=str(*account_id_list)
+        with sqlite3.connect("Bank_G.db") as connection:
+            cursor=connection.cursor()
+            cursor.execute(f"""
+            DELETE FROM accounts
+            WHERE account_number = {account_id_list} ;
+    
+    """)
+    else:
+        with sqlite3.connect("Bank_G.db") as connection:
+            cursor = connection.cursor()
+            cursor.execute(f"""
+                DELETE FROM accounts
+                WHERE account_number in {account_id_list} ;
+
+        """)
 
 def search_account(text):
     account_list=[]
