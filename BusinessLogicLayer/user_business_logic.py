@@ -1,3 +1,4 @@
+import hashlib
 from Common.ResponseModel.response import Response
 from DataAccessLayer.user_data import UserDataAccess
 
@@ -8,13 +9,15 @@ class UserBusinessLogic:
     def register_user(self,firstname,lastname,username,password):
         if len(firstname)<3 or len(lastname)<3 or len(username)<3 or len(password)<4:
             return Response(False,"Please enter correct value.",None)
-        self.user_data_access.insert_user(firstname,lastname,username,password)
+        password_hash=hashlib.md5(password.encode()).hexdigest()
+        self.user_data_access.insert_user(firstname,lastname,username,password_hash)
         return Response(True,None,None)
 
     def login(self,username,password):
         if len(username)<3 or len(password)<4:
             return Response(False,"Invalid request",None)
-        user=self.user_data_access.check_user_pass(username,password)
+        password_hash = hashlib.md5(password.encode()).hexdigest()
+        user=self.user_data_access.check_user_pass(username,password_hash)
         if not user:
             return Response(False,"Invalid username or password",None)
         if user.status==0:
