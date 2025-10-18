@@ -9,3 +9,5 @@ class Account:
         self.phone_number=phone
         self.status=status
 
+    def get_information(self):
+        return f"{self.id}-{self.firstname} {self.lastname}"

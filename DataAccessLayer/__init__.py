@@ -1,0 +1,1 @@
+databasename="Bank_G.db"
