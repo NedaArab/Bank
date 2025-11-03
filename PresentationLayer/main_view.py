@@ -1,14 +1,14 @@
 from PresentationLayer.Frames.home import HomeFrame
 from PresentationLayer.Frames.turnover import TurnoverFrame
 from PresentationLayer.Frames.update_account import UpdateAccountFrame
-from PresentationLayer.window import Window
+from PresentationLayer.window import MainWindow
 from PresentationLayer.Frames.user_login import UserLoginFrame
 from PresentationLayer.Frames.new_account import NewAccountFrame
 from PresentationLayer.Frames.user_management import UserManagementFrame
 from PresentationLayer.Frames.register import UserRegisterFrame
 class MainView:
     def __init__(self):
-        self.window=Window()
+        self.window=MainWindow()
         self.frames={}
 
         self.add_frame("register",UserRegisterFrame(self.window,self))

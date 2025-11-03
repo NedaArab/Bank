@@ -1,4 +1,5 @@
-from tkinter import Frame,Label,Button,Entry,messagebox
+from ttkbootstrap import Frame,Label,Button,Entry
+from ttkbootstrap.dialogs import Messagebox
 from datetime import datetime
 from BusinessLogicLayer.account_business_logic import AccountBusinessLogic
 
@@ -12,8 +13,8 @@ class NewAccountFrame(Frame):
 
         self.grid_columnconfigure(1,weight=1)
 
-        self.new_account_label = Label(self, text="New Account Frame")
-        self.new_account_label.grid(row=0, column=1, padx=(10, 5), pady=(10,5))
+        self.new_account_label = Label(self, text="New Account Frame",bootstyle="inverse_primary",anchor="center")
+        self.new_account_label.grid(row=0, column=0,columnspan=2, padx=(0, 0), pady=(10,5),sticky="ew")
 
         self.firstname_label=Label(self,text="Firstname")
         self.firstname_label.grid(row=1,column=0,padx=(10,5),pady=5,sticky="e")
@@ -39,7 +40,7 @@ class NewAccountFrame(Frame):
         self.phone_number_entry = Entry(self)
         self.phone_number_entry.grid(row=4, column=1, padx=(0, 10), pady=5, sticky="ew")
 
-        self.submit_button=Button(self,text="Submit",command=self.submit)
+        self.submit_button=Button(self,text="Submit",bootstyle="primary",command=self.submit)
         self.submit_button.grid(row=5, column=1, padx=(0, 10), pady=5, sticky="w")
 
     def set_current_user(self,current_user):
@@ -54,12 +55,12 @@ class NewAccountFrame(Frame):
 
         result=self.account_business_logic.insert_account(self.current_user,firstname, lastname, national_code, opening_date, phone_number)
         if not result.success:
-            messagebox.showerror("Error",result.message)
+            Messagebox.show_error(result.message,"Error")
+        else:
+            self.firstname_entry.delete(0,"end")
+            self.lastname_entry.delete(0, "end")
+            self.national_code_entry.delete(0, "end")
+            self.phone_number_entry.delete(0, "end")
 
-        self.firstname_entry.delete(0,"end")
-        self.lastname_entry.delete(0, "end")
-        self.national_code_entry.delete(0, "end")
-        self.phone_number_entry.delete(0, "end")
-
-        home_frame=self.main_view.switch_frame("home")
-        home_frame.get_account_list()
+            home_frame=self.main_view.switch_frame("home")
+            home_frame.get_account_list()

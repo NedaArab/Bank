@@ -1,4 +1,5 @@
-from tkinter import Frame,Label,Button,Entry,messagebox
+from ttkbootstrap import Frame,Label,Button,Entry
+from ttkbootstrap.dialogs import Messagebox
 from datetime import datetime
 from BusinessLogicLayer.account_business_logic import AccountBusinessLogic
 
@@ -12,8 +13,8 @@ class UpdateAccountFrame(Frame):
 
         self.grid_columnconfigure(1,weight=1)
 
-        self.new_account_label = Label(self, text="Update Account Frame")
-        self.new_account_label.grid(row=0, column=1, padx=(10, 5), pady=(10,5))
+        self.new_account_label = Label(self, text="Update Account Frame",bootstyle="inverse_primary",anchor="center")
+        self.new_account_label.grid(row=0, column=0,columnspan=2, padx=(10, 5), pady=(10,5))
 
         self.firstname_label=Label(self,text="Firstname")
         self.firstname_label.grid(row=1,column=0,padx=(10,5),pady=5,sticky="e")
@@ -39,7 +40,7 @@ class UpdateAccountFrame(Frame):
         self.phone_number_entry = Entry(self)
         self.phone_number_entry.grid(row=4, column=1, padx=(0, 10), pady=5, sticky="ew")
 
-        self.submit_button=Button(self,text="Submit",command=self.submit)
+        self.submit_button=Button(self,text="Submit",bootstyle="primary",command=self.submit)
         self.submit_button.grid(row=5, column=1, padx=(0, 10), pady=5, sticky="w")
 
     def set_current_user(self,current_user):
@@ -49,7 +50,7 @@ class UpdateAccountFrame(Frame):
         self.account_id=account_id
         result=self.account_business_logic.get_account_with_id(self.current_user,self.account_id)
         if not result.success:
-            messagebox.showerror("Error",result.message)
+            Messagebox.show_error(result.message,"Error")
         account=result.data
         self.firstname_entry.insert(0,account.firstname)
         self.lastname_entry.insert(0, account.lastname)
@@ -65,7 +66,7 @@ class UpdateAccountFrame(Frame):
         result=self.account_business_logic.update(self.current_user,self.account_id,
                                                   new_firstname, new_lastname, new_national_code, new_phone_number)
         if not result.success:
-            messagebox.showerror("Error",result.message)
+            Messagebox.show_error(result.message,"Error",)
 
         self.firstname_entry.delete(0,"end")
         self.lastname_entry.delete(0, "end")

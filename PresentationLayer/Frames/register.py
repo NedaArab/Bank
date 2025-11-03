@@ -1,4 +1,5 @@
-from tkinter import Frame,Label,Entry,Button,messagebox
+from ttkbootstrap import Frame,Label,Entry,Button
+from ttkbootstrap.dialogs import Messagebox
 from BusinessLogicLayer.user_business_logic import UserBusinessLogic
 class UserRegisterFrame(Frame):
     def __init__(self,window,main_view):
@@ -9,8 +10,8 @@ class UserRegisterFrame(Frame):
 
         self.grid_columnconfigure(1,weight=1)
 
-        self.register_frame_label=Label(self,text="Register Frame")
-        self.register_frame_label.grid(row=0,column=1,padx=5,pady=10)
+        self.register_frame_label=Label(self,text="Register Frame",bootstyle="inverse_primary",anchor="center")
+        self.register_frame_label.grid(row=0,column=0,columnspan=2,padx=5,pady=10,sticky="ew")
 
         self.firstname_label=Label(self,text="Firstname")
         self.firstname_label.grid(row=1,column=0,padx=5,pady=5,sticky="e")
@@ -36,7 +37,7 @@ class UserRegisterFrame(Frame):
         self.password_entry = Entry(self)
         self.password_entry.grid(row=4, column=1, padx=(5,10), pady=5, sticky="ew")
 
-        self.submit_button=Button(self ,text="Submit",command=self.submit)
+        self.submit_button=Button(self ,text="Submit",bootstyle="primary",command=self.submit)
         self.submit_button.grid(row=5, column=1, padx=(5, 10), pady=5, sticky="w")
 
     def submit(self):
@@ -47,9 +48,9 @@ class UserRegisterFrame(Frame):
 
         result=self.user_business_logic.register_user(firstname,lastname,username,password)
         if not result.success:
-            messagebox.showerror("Error",result.message)
+            Messagebox.show_error(result.message,"Error")
         else:
-            messagebox.showinfo("info","Register was successful")
+            Messagebox.show_info("Register was successful","info")
             self.firstname_entry.delete(0,"end")
             self.lastname_entry.delete(0,"end")
             self.username_entry.delete(0,"end")

@@ -1,4 +1,5 @@
-from tkinter import Frame ,Entry ,Label ,Button,messagebox
+from ttkbootstrap import Frame ,Entry ,Label ,Button
+from ttkbootstrap.dialogs import Messagebox
 from BusinessLogicLayer.account_business_logic import AccountBusinessLogic
 from BusinessLogicLayer.turnover_business_logic import TurnoverBusinessLogic
 
@@ -24,13 +25,13 @@ class TurnoverFrame(Frame):
         self.amount_entry=Entry(self,width=50)
         self.amount_entry.grid(row=3,column=0,padx=10,pady=5)
 
-        self.deposit_button=Button(self,text="Deposit",command=self.deposit)
+        self.deposit_button=Button(self,text="Deposit",bootstyle="warning",command=self.deposit)
         self.deposit_button.grid(row=4,column=0,padx=10,pady=5,sticky="w")
 
-        self.withdraw_button = Button(self, text="Withdraw",command=self.withdraw)
+        self.withdraw_button = Button(self, text="Withdraw",bootstyle="warning",command=self.withdraw)
         self.withdraw_button.grid(row=4, column=0, padx=10, pady=5, sticky="e")
 
-        self.back_button = Button(self, text="Back", command=self.back)
+        self.back_button = Button(self, text="Back",bootstyle="warning", command=self.back)
         self.back_button.grid(row=5, column=0, padx=5, pady=5, sticky="ne")
 
     def set_current_user(self,current_user):
@@ -51,7 +52,7 @@ class TurnoverFrame(Frame):
             home_frame.get_account_list()
 
         else:
-            messagebox.showerror("Error", result.message)
+            Messagebox.show_error( result.message,"Error")
         self.amount_entry.delete(0, "end")
 
     def withdraw(self):
@@ -63,7 +64,7 @@ class TurnoverFrame(Frame):
             home_frame.get_account_list()
 
         else:
-            messagebox.showerror("Error", result.message)
+            Messagebox.show_error( result.message,"Error")
         self.amount_entry.delete(0, "end")
 
     def back(self):

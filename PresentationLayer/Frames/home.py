@@ -1,7 +1,9 @@
-from tkinter import Frame, Label, Button, Entry, messagebox
-from tkinter.ttk import Treeview
+from tkinter.constants import VERTICAL, HORIZONTAL
+
+from ttkbootstrap import Frame, Label, Button, Entry,Treeview,Scrollbar
+from ttkbootstrap.dialogs import Messagebox
 from BusinessLogicLayer.account_business_logic import AccountBusinessLogic
-from Common.ResponseModel.response import Response
+
 
 
 class HomeFrame(Frame):
@@ -11,45 +13,55 @@ class HomeFrame(Frame):
         self.current_user = None
         self.account_business_logic = AccountBusinessLogic()
         self.main_view = main_view
-        self.grid_rowconfigure(3, weight=1)
+        self.grid_rowconfigure(4, weight=1)
         self.grid_columnconfigure(0, weight=1)
 
-        self.user_info_label = Label(self)
-        self.user_info_label.grid(row=0, column=0, padx=(5, 5), pady=(0, 5), sticky="w")
+        self.user_info_label = Label(self,bootstyle="inverse_primary")
+        self.user_info_label.grid(row=0, column=0, padx=0, pady=(0, 5), sticky="ew")
 
-        self.new_account_button = Button(self, text="New Account", command=self.new_account)
-        self.new_account_button.grid(row=1, column=0, padx=(10, 5), pady=(10, 5), sticky="w")
+        self.new_account_button = Button(self, text="New Account",bootstyle="success", command=self.new_account)
+        self.new_account_button.grid(row=2, column=0, padx=(10, 5), pady=(10, 5), sticky="w")
 
         self.search_entry = Entry(self)
-        self.search_entry.grid(row=1, column=0, padx=(100, 60), pady=(10, 5), sticky="ew")
+        self.search_entry.grid(row=2, column=0, padx=(140, 85), pady=(10, 5), sticky="ew")
 
-        self.search_button = Button(self, text="Search",command=self.search)
-        self.search_button.grid(row=1, column=0, padx=(5, 10), pady=(10, 5), sticky="e")
+        self.search_button = Button(self, text="Search",bootstyle="info",command=self.search)
+        self.search_button.grid(row=2, column=0, padx=(5, 10), pady=(10, 5), sticky="e")
 
-        self.active_button = Button(self, text="Active",command=self.active,state="disabled")
-        self.active_button.grid(row=2, column=0, padx=(10, 5), pady=(0, 5), sticky="w")
+        self.active_button = Button(self, text="Active",bootstyle="warning",command=self.active,state="disabled")
+        self.active_button.grid(row=3, column=0, padx=(10, 5), pady=(0, 5), sticky="w")
 
-        self.deactivate_button = Button(self, text="Deactivate",command=self.deactive,state="disabled")
-        self.deactivate_button.grid(row=2, column=0, padx=(60, 5), pady=(0, 5), sticky="w")
+        self.deactivate_button = Button(self, text="Deactivate",bootstyle="warning",command=self.deactive,state="disabled")
+        self.deactivate_button.grid(row=3, column=0, padx=(80, 5), pady=(0, 5), sticky="w")
 
         self.turnover_button = Button(self, text="Turnover",state="disabled",command=self.turnover)
-        self.turnover_button.grid(row=2, column=0, padx=(5, 5), pady=(0, 5))
+        self.turnover_button.grid(row=3, column=0, padx=(5, 5), pady=(0, 5))
 
-        self.delete_button = Button(self, text="Delete",command=self.delete,state="disabled")
-        self.delete_button.grid(row=2, column=0, padx=(5, 10), pady=(0, 5), sticky="e")
+        self.delete_button = Button(self, text="Delete",bootstyle="danger",command=self.delete,state="disabled")
+        self.delete_button.grid(row=3, column=0, padx=(5, 10), pady=(0, 5), sticky="e")
 
-        self.update_button = Button(self, text="Update" ,command=self.update_button,state="disabled")
-        self.update_button.grid(row=2, column=0, padx=(5, 60), pady=(0, 5), sticky="e")
+        self.update_button = Button(self, text="Update",bootstyle="warning" ,command=self.update_button,state="disabled")
+        self.update_button.grid(row=3, column=0, padx=(5, 85), pady=(0, 5), sticky="e")
 
-        self.logout_button = Button(self, text="Logout", command=self.logout)
-        self.logout_button.grid(row=4, column=0, padx=(5, 10), pady=(5, 5), sticky="e")
+        self.logout_button = Button(self, text="Logout",bootstyle="dark", command=self.logout)
+        self.logout_button.grid(row=6, column=0, padx=(5, 10), pady=(5, 5), sticky="e")
 
         self.user_management_button = None
 
-        self.account_treeview = Treeview(self, columns=(
+        self.y_scrollbar=Scrollbar(self,orient=VERTICAL)
+        self.y_scrollbar.grid(row=4,column=1,sticky="ns")
+
+        self.x_scrollbar = Scrollbar(self, orient=HORIZONTAL)
+        self.x_scrollbar.grid(row=5, column=0, sticky="ew")
+
+
+        self.account_treeview = Treeview(self,bootstyle="success",yscrollcommand=self.y_scrollbar.set,
+                                         xscrollcommand=self.x_scrollbar.set,columns=(
             "firstname", "lastname", "national_code", "account_number", "balance", "opening_date", "phone_number",
             "status"))
-        self.account_treeview.grid(row=3, column=0, padx=(10, 10), pady=(5, 5), sticky="nsew")
+        self.account_treeview.grid(row=4, column=0, padx=(5,5), pady=(5,5), sticky="nsew")
+        self.y_scrollbar.config(command=self.account_treeview.yview)
+        self.x_scrollbar.config(command=self.account_treeview.xview)
         self.account_tabel_header()
 
         self.account_treeview.bind("<<TreeviewSelect>>",self.change_button_state)
@@ -58,8 +70,8 @@ class HomeFrame(Frame):
         self.current_user = current_user
         self.user_info_label.config(text=current_user.get_full_name())
         if current_user.show_role_title() == "Admin":
-            self.user_management_button = Button(self, text="User Management",command=self.user_management)
-            self.user_management_button.grid(row=0, column=0, padx=(5, 10), pady=(10, 5), sticky="e")
+            self.user_management_button = Button(self, text="User Management",bootstyle="info",command=self.user_management)
+            self.user_management_button.grid(row=1, column=0, padx=(5, 10), pady=(5, 5), sticky="e")
         else:
             if self.user_management_button:
                 self.user_management_button.destroy()
@@ -98,7 +110,7 @@ class HomeFrame(Frame):
     def get_account_list(self):
         result = self.account_business_logic.get_account_list(self.current_user)
         if not result.success:
-            messagebox.showerror("Error", result.message)
+            Messagebox.show_error( result.message,"Error")
         else:
             self.account_tabel_body(result.data)
 
@@ -110,7 +122,7 @@ class HomeFrame(Frame):
         text=self.search_entry.get()
         result=self.account_business_logic.search(self.current_user,text)
         if not result.success:
-            messagebox.showerror("Error",result.message)
+            Messagebox.show_error(result.message,"Error")
 
         if result.success:
             self.account_tabel_body(result.data)
